@@ -59,6 +59,8 @@ client with protected routes.
 ```bash
 pip install flask flask-pymongo flask-bcrypt flask-jwt-extended flask-cors
 # MongoDB must be running on localhost:27017
+export JWT_SECRET_KEY="$(python -c 'import secrets; print(secrets.token_hex(32))')"
+export MONGO_URI="mongodb://localhost:27017/reactloginreg"
 python mongo.py
 ```
 
@@ -74,8 +76,8 @@ npm start          # http://localhost:3000
 
 ## Security notes
 
-- The Flask app uses a placeholder JWT secret (`secret`) and a local Mongo URI. Move
-  both to environment variables before deploying.
+- `JWT_SECRET_KEY` and `MONGO_URI` come from the environment. If the key is not set, the
+  app falls back to a clearly marked development secret and prints a warning.
 - Tokens are stored client-side; for production prefer httpOnly cookies and refresh
   tokens.
 - The committed `debug.log` and `.eslintcache` are development artefacts.

@@ -1,3 +1,5 @@
+import os
+
 from flask import Flask, jsonify, request, json
 from flask_pymongo import PyMongo
 from bson.objectid import ObjectId
@@ -10,8 +12,13 @@ from flask_jwt_extended import create_access_token
 app = Flask(__name__)
 
 app.config['MONGO_DBNAME'] = 'reactloginreg'
-app.config['MONGO_URI'] = 'mongodb://localhost:27017/reactloginreg'
-app.config['JWT_SECRET_KEY'] = 'secret'
+app.config['MONGO_URI'] = os.environ.get(
+    'MONGO_URI', 'mongodb://localhost:27017/reactloginreg')
+app.config['JWT_SECRET_KEY'] = os.environ.get(
+    'JWT_SECRET_KEY', 'dev-only-change-me')
+
+if app.config['JWT_SECRET_KEY'] == 'dev-only-change-me':
+    print('WARNING: using the development JWT secret. Set JWT_SECRET_KEY before deploying.')
 
 mongo = PyMongo(app)
 bcrypt = Bcrypt(app)
